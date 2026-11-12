@@ -1,0 +1,78 @@
+{
+  "versions_checked_on": "2026-10-26",
+  "pipeline_files": [
+    {
+      "path": "analysis/build_acs_rent_burden.py",
+      "sha256": "58d7e1f750f1fb1ce91568bd6b6b1389a329aca85478239198d9c1c0f47ef40f"
+    },
+    {
+      "path": "analysis/build_chas.py",
+      "sha256": "7183c2a3d715ab9ee2a89456530c0957977c34d0ba0ebf64ff649f8072e19770"
+    },
+    {
+      "path": "analysis/build_housing_score.py",
+      "sha256": "649c37c3d24e5adf485288fecd4d4d6564889bff08773ddfc1af503d8579ff8f"
+    },
+    {
+      "path": "analysis/check_tracts.py",
+      "sha256": "2e09c41e872e2bc5cc262f1fd97986b2bf88dfb37b54221ee669f0ea7cc50072"
+    },
+    {
+      "path": "analysis/housing_common.py",
+      "sha256": "5c03532372d5ca43ce0d323d8287f7717d0907bbf694a09c12e9d245db3bc5e2"
+    },
+    {
+      "path": "analysis/map_rent_burden.py",
+      "sha256": "160d70b3f7fe039d3218cbc301ec08809b490d446f0a076424178b7d3e374f10"
+    },
+    {
+      "path": "analysis/run_housing_need.py",
+      "sha256": "3f3965b8b6c2cf311d771768b661c3b5bca2b18ffaa00e10022026222e59794a"
+    },
+    {
+      "path": "analysis/test_housing_need.py",
+      "sha256": "95103ed8b959e94d9c25f036008de20379c3ac2c17527579e4896d341cd5595a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "484bb5cbaa916e2085e8c191b27e9561100850a44ea98a3da63451324270fefc"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/tracts.csv",
+      "bytes": 10605367,
+      "sha256": "2d6786925ce07c544955c493bce8cddf60231420beab7eb88a00bf266f45c06e"
+    },
+    {
+      "path": "data/chas_2018_2022/Table2.csv",
+      "bytes": 76426590,
+      "sha256": "8b9228db95e21f49cc39c0df454b698a54c88a23a3db5d7618424e929fff02ec"
+    },
+    {
+      "path": "data/chas_2018_2022/Table8.csv",
+      "bytes": 71140542,
+      "sha256": "2e8bdcff856b45a65d55160c1fe6d86e0ef50993afdcdda710311cdd7582570b"
+    },
+    {
+      "path": "data/chas_2018_2022/CHAS-data-dictionary-18-22.xlsx",
+      "bytes": 492471,
+      "sha256": "b3e181dabdc60621e1b190244cafe53bd80afd6a023a5d4c92c1d14670b1ea0d"
+    },
+    {
+      "path": "data/acs_rent_burden_2024/ACSDT5Y2024.B25070-Column-Metadata.csv",
+      "bytes": 1304,
+      "sha256": "c943684d9d5f22140e3d46f501b95185bf226a9c68b21bddd127ddc89ed327ed"
+    },
+    {
+      "path": "data/acs_rent_burden_2024/ACSDT5Y2024.B25070-Data.csv",
+      "bytes": 506320,
+      "sha256": "7a78e4016c6a42d1649a172c5ab525290aef81690885e4e5eb006967f25be6fe"
+    },
+    {
+      "path": "data/acs_rent_burden_2024/ACSDT5Y2024.B25070-Table-Notes.txt",
+      "bytes": 11474,
+      "sha256": "47ded0c71b6a5162de4b73b916571dde10a25917db09290c8b90c4f4afedee2e"
+    }
+  ]
+}

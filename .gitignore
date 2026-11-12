@@ -1,0 +1,14 @@
+# Local environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+outputs/housing_validation_*/
+# Housing Need presentations and local cleanup history are not shared.
+/housing_need/*.pptx
+/housing_need/outputs/housing_need/cleanup_manifest.json

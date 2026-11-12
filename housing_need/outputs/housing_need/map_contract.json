@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "score_version": "housing_need_v1",
+  "region": "ARC 11-county area",
+  "tract_count": 1248,
+  "join_key": "geoid",
+  "geoid_format": "11-digit string, including leading zeros",
+  "crs": "EPSG:4326",
+  "coordinate_order": "longitude, latitude",
+  "bounds": [
+    -84.911059,
+    33.2565,
+    -83.799104,
+    34.41259
+  ],
+  "sources": {
+    "chas": {
+      "period": "2018-2022",
+      "url": "https://www.huduser.gov/portal/datasets/cp.html"
+    },
+    "acs": {
+      "period": "2020-2024",
+      "table": "B25070",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases/2024/release.html"
+    },
+    "geometry": {
+      "source": "Original SiteLine tracts.csv; 2020 tract definitions, TIGER 2024 geometry according to the source pack",
+      "simplified": true
+    }
+  },
+  "required_visible_notice": "Housing Need combines HUD CHAS 2018-2022 with ACS 2020-2024 five-year estimates. These are different, overlapping survey periods, not a single-year snapshot or a measure of change over time.",
+  "default_layer": "housing_need_score",
+  "layer_metadata_file": "layers.json",
+  "polygon_file": "housing_need.geojson",
+  "county_outline_file": "county_boundaries.geojson",
+  "default_palette": [
+    "#ffffcc",
+    "#fd8d3c",
+    "#800026"
+  ],
+  "missing_style": {
+    "color": "#bdbdbd",
+    "label": "No data",
+    "value": null
+  },
+  "display_rules": [
+    "Multiply proportion values by 100 for percent labels; do not rescale stored values.",
+    "Keep score legends at 0-100; score percentiles are not household percentages.",
+    "Read layer periods from metadata and show the year notice on the future map.",
+    "Show original counts and denominators in tooltips; do not display missing as zero."
+  ],
+  "future_environment_overlay": {
+    "status": "not implemented; Housing Need preparation only",
+    "required_join_key": "geoid",
+    "required_crs": "EPSG:4326",
+    "required_score_scale": [
+      0,
+      100
+    ],
+    "required_environment_direction": "Higher means greater environmental suitability (lower harm)",
+    "proposed_formula": "w * housing_need_score + (1 - w) * environmental_suitability_score",
+    "housing_weight_range": [
+      0,
+      1
+    ],
+    "endpoint_rules": "w=1 uses Housing Need only; w=0 uses environmental suitability only",
+    "missing_rule": "When 0<w<1 both scores must exist; return null rather than renormalizing",
+    "separation": "Changing layer opacity changes visibility; changing weights changes a composite score",
+    "approval_note": "Environmental definitions and final cross-factor combination require team agreement"
+  },
+  "limitations": [
+    "This is an exploratory relative score, not an official HUD, QAP, or site feasibility score.",
+    "Household counts measure volume and favor more populous tracts; they are not population counts.",
+    "The CHAS and ACS populations differ; this is not a count of low-income rent-burdened households.",
+    "Survey estimates have sampling error. Raw published MOEs remain in source files; ACS B25070_*M are retained in outputs.",
+    "CHAS cells are independently rounded; derived sums and cross-table comparisons are approximate.",
+    "Tract-level need does not establish parcel availability, zoning, or construction suitability."
+  ]
+}

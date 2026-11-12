@@ -1,0 +1,86 @@
+{
+  "housing_need_score": {
+    "label": "Housing Need Score",
+    "field": "housing_need_score",
+    "unit": "score",
+    "min": 0,
+    "max": 100,
+    "source": "Project research score (not an official HUD or QAP score)",
+    "period": "CHAS 2018-2022 + ACS 2020-2024",
+    "higher_means": "higher housing need",
+    "formula": "0.5 * low_income_renters_percentile + 0.5 * rent_burden_30_percentile",
+    "availability_field": "housing_need_data_available",
+    "status_field": "housing_need_score_status"
+  },
+  "low_income_renters": {
+    "label": "Low-Income Renter Households",
+    "field": "low_income_renters",
+    "unit": "households",
+    "min": 0,
+    "max": 2160,
+    "source": "HUD CHAS Table 8",
+    "period": "2018-2022",
+    "formula": "T8_est69 + T8_est82 + T8_est95",
+    "population": "Renter households with income <=80% HAMFI",
+    "higher_means": "more low-income renter households; sensitive to tract size"
+  },
+  "severe_housing_need": {
+    "label": "Severe Housing Problems among Low-Income Renters",
+    "field": "severe_housing_rate",
+    "unit": "proportion",
+    "min": 0,
+    "max": 1,
+    "source": "HUD CHAS Tables 2 and 8",
+    "period": "2018-2022",
+    "numerator": "T2_est77 + T2_est84 + T2_est91",
+    "denominator": "T8_est69 + T8_est82 + T8_est95",
+    "definition": "At least one of: incomplete kitchen, incomplete plumbing, more than 1 person per room, or housing cost burden >50%",
+    "population": "Renter households with income <=80% HAMFI",
+    "higher_means": "higher housing need",
+    "availability_field": "severe_housing_data_available",
+    "status_field": "chas_data_status",
+    "tooltip_fields": [
+      "severe_housing_units",
+      "low_income_renters"
+    ]
+  },
+  "rent_burden_30": {
+    "label": "Rent Burden 30%+",
+    "field": "rent_burden_30_rate",
+    "unit": "proportion",
+    "min": 0,
+    "max": 1,
+    "source": "ACS 2024 5-Year, B25070",
+    "period": "2020-2024",
+    "numerator": "B25070_007E + B25070_008E + B25070_009E + B25070_010E",
+    "denominator": "B25070_001E - B25070_011E",
+    "population": "Units paying cash rent with computable rent-to-income ratios; all incomes",
+    "higher_means": "higher housing need",
+    "availability_field": "rent_burden_data_available",
+    "status_field": "acs_data_status",
+    "tooltip_fields": [
+      "rent_burden_30_count",
+      "rent_burden_denominator",
+      "rent_burden_not_computed"
+    ]
+  },
+  "rent_burden_50": {
+    "label": "Severe Rent Burden 50%+",
+    "field": "rent_burden_50_rate",
+    "unit": "proportion",
+    "min": 0,
+    "max": 1,
+    "source": "ACS 2024 5-Year, B25070",
+    "period": "2020-2024",
+    "numerator": "B25070_010E",
+    "denominator": "B25070_001E - B25070_011E",
+    "population": "Units paying cash rent with computable rent-to-income ratios; all incomes",
+    "higher_means": "higher housing need",
+    "availability_field": "rent_burden_data_available",
+    "status_field": "acs_data_status",
+    "tooltip_fields": [
+      "rent_burden_50_count",
+      "rent_burden_denominator"
+    ]
+  }
+}
