@@ -1,12 +1,29 @@
-# Atlanta Affordable Housing — Group 19
+# Atlanta sustainable housing screening
 
-Emory AI Data Lab project exploring housing need, environmental factors, and opportunities to reuse abandoned buildings in Atlanta metro.
+An interactive map that screens the City of Atlanta for places where affordable (LIHTC) housing looks viable and environmentally sensible.
+It scores a 0.05-mile grid for LIHTC viability alongside flood, hazardous-site, tree-canopy and heat risk, and finds vacant or underused parcels
+of 0.25 acre or more with owner, zoning and parcel-level environmental data.
 
-## Current component
+**Open the map:** https://USERNAME.github.io/REPO/   (replace USERNAME and REPO with yours)
+Click **Methodology, sources and limitations** in the map's side panel for how everything is calculated.
 
-- [`housing_need/`](housing_need/): validated CHAS 2018–2022 and ACS 2020–2024 preparation, an exploratory Housing Need score, and tract polygons for future map integration.
-- Environmental Factor, abandoned-building analysis, and the interactive website are not implemented in this component.
+## This is a screening tool, not a site approval
+It does not check title, deed restrictions, utilities, soils, site conditions, market demand or entitlements. Parcels in the DeKalb County part of the
+city have no public building data, so their status comes from OpenStreetMap and is a lead to verify. Zoning has been checked against the ordinance
+for some districts only. Confirm everything with the Office of Zoning and Development, the county assessor, and a site visit.
 
-Read [`housing_need/README.md`](housing_need/README.md) for installation and reproduction instructions. The score is a project research measure, not an official HUD or QAP score.
+## Files
+- `index.html (the map)`
+- `parcel_shortlist.csv`
+- `parcel_review_list.csv`
+- `parcel_public_land.csv`
 
-Work on your component in a branch and open a pull request when it is ready for the group to review. Local environments and editor-specific files should not be committed.
+## Data sources and credits
+SiteLine LIHTC score; FEMA National Flood Hazard Layer; Georgia EPD Hazardous Site Inventory; tree canopy 2023 (Georgia Tech Center for GIS with the
+City of Atlanta); Landsat 8 and 9 surface temperature; City of Atlanta tax parcels and lots-with-zoning layers; DeKalb County GIS; building outlines
+(c) OpenStreetMap contributors (ODbL); basemaps from Esri and OpenStreetMap. Full list and notes are on the map's methodology page.
+
+## Status
+Built November 12, 2026. Add a contact line here for questions and corrections.
+
+<!-- Edit this file freely: make_site.py never overwrites an existing README.md -->
