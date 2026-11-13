@@ -1,29 +1,67 @@
-# Atlanta sustainable housing screening
+# Atlanta Affordable Housing — Group 19
 
-An interactive map that screens the City of Atlanta for places where affordable (LIHTC) housing looks viable and environmentally sensible.
-It scores a 0.05-mile grid for LIHTC viability alongside flood, hazardous-site, tree-canopy and heat risk, and finds vacant or underused parcels
-of 0.25 acre or more with owner, zoning and parcel-level environmental data.
+Emory AI Data Lab project exploring where affordable housing is most needed in Atlanta metro, how environmental conditions affect potential locations, and whether vacant or underused sites could offer reuse opportunities.
 
-**Open the map:** https://USERNAME.github.io/REPO/   (replace USERNAME and REPO with yours)
-Click **Methodology, sources and limitations** in the map's side panel for how everything is calculated.
+## Repository structure
 
-## This is a screening tool, not a site approval
-It does not check title, deed restrictions, utilities, soils, site conditions, market demand or entitlements. Parcels in the DeKalb County part of the
-city have no public building data, so their status comes from OpenStreetMap and is a lead to verify. Zoning has been checked against the ordinance
-for some districts only. Confirm everything with the Office of Zoning and Development, the county assessor, and a site visit.
+```text
+atlanta-affordable-housing/
+├── README.md
+├── housing_need/
+│   ├── README.md
+│   ├── analysis/
+│   ├── data/
+│   ├── outputs/
+│   └── requirements.txt
+└── environmental_factors/
+    ├── README.md
+    ├── index.html
+    ├── parcel_shortlist.csv
+    ├── parcel_review_list.csv
+    └── parcel_public_land.csv
+```
 
-## Files
-- `index.html (the map)`
-- `parcel_shortlist.csv`
-- `parcel_review_list.csv`
-- `parcel_public_land.csv`
+Each component retains its own methods, files, and instructions. This top-level README is the shared project overview.
 
-## Data sources and credits
-SiteLine LIHTC score; FEMA National Flood Hazard Layer; Georgia EPD Hazardous Site Inventory; tree canopy 2023 (Georgia Tech Center for GIS with the
-City of Atlanta); Landsat 8 and 9 surface temperature; City of Atlanta tax parcels and lots-with-zoning layers; DeKalb County GIS; building outlines
-(c) OpenStreetMap contributors (ODbL); basemaps from Esri and OpenStreetMap. Full list and notes are on the map's methodology page.
+## Components
 
-## Status
-Built November 12, 2026. Add a contact line here for questions and corrections.
+| Component | Scope and contents | Entry point |
+|---|---|---|
+| Housing Need | CHAS 2018–2022 and ACS 2020–2024 processing; low-income renter household counts, rent burden, auxiliary severe housing indicators, and an exploratory score. Census-tract coverage across the ARC 11-county region. | [Housing Need README](housing_need/README.md) |
+| Environmental factors and parcel screening | Teammate-provided HTML map of SiteLine LIHTC viability, flood/hazard/canopy/heat risk, and vacant/underused parcel screening within the City of Atlanta, with companion CSV exports. | [Environmental component README](environmental_factors/README.md) |
 
-<!-- Edit this file freely: make_site.py never overwrites an existing README.md -->
+The Housing Need score and the map's SiteLine LIHTC score are different measures. They must not be substituted for one another. The uploaded environmental component currently contains the map and CSV exports; its source-generation scripts are not included.
+
+## View the existing environmental and parcel map
+
+From the repository root:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/environmental_factors/ in a browser. The map uses external basemap tiles, so internet access is needed for those tiles. Clicking the HTML file on GitHub displays its source rather than hosting the map. No GitHub Pages deployment is configured by this reorganization.
+
+## Rebuild Housing Need
+
+Follow [housing_need/README.md](housing_need/README.md) to create a Python environment and install dependencies. With that environment active, run:
+
+```sh
+cd housing_need
+python analysis/run_housing_need.py
+```
+
+The generated map polygons are in [housing_need/outputs/housing_need/](housing_need/outputs/housing_need/). Map field definitions, survey-period notices, and proposed integration rules are documented in [MAP_INTEGRATION.md](housing_need/analysis/MAP_INTEGRATION.md).
+
+## Integration still to do
+
+- Align the City of Atlanta grid/parcel coverage with the ARC tract-based Housing Need data. Use documented tract keys or spatial joins as appropriate; do not join by row order.
+- Add Housing Need as a layer to a shared interactive map, retaining source periods and explicit missing-data displays.
+- Agree as a group how Housing Need and environmental suitability should influence any later weight slider. Higher environmental risk and higher environmental suitability have opposite meanings.
+- Treat vacant/underused parcels as screening leads. They are not verified abandoned buildings or confirmed redevelopment opportunities.
+
+Directory organization is complete; data/model integration and a combined website are separate next steps. The current tools are exploratory screening tools, not official HUD/QAP scores, site approvals, or determinations of development feasibility.
+
+## Collaboration
+
+Keep each component's documentation and code in its own directory. Pull the latest changes before working, use a branch for component updates, and open a pull request for review. Do not commit virtual environments, caches, private credentials, or local editor settings. Preserve source credits and limitations when adding map layers or datasets.
