@@ -1,4 +1,4 @@
-# Ai.data.lab: Housing Need
+# Atlanta Affordable Housing Need Analysis and Scoring
 
 This folder contains the Housing Need preparation for Group 19's Atlanta affordable-housing project. It extends the original SiteLine tract data to all 11 ARC counties. It does not implement the website, Environmental Factor, parcel screening, or zoning analysis.
 
