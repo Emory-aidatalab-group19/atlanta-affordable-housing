@@ -34,7 +34,7 @@ City of Atlanta); Landsat 8 and 9 surface temperature; City of Atlanta tax parce
 (c) OpenStreetMap contributors (ODbL); basemaps from Esri and OpenStreetMap. Full list and notes are on the map's methodology page.
 
 ## Status
-Built November 12, 2026. Add a contact line here for questions and corrections.
+Built November 12, 2026. Contact samuel.ding@emory.edu for questions and corrections.
 
 <!-- Edit this file freely: make_site.py never overwrites an existing README.md -->
 
