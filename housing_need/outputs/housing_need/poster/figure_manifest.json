@@ -1,0 +1,58 @@
+{
+  "region": "ARC 11 counties",
+  "arc_tracts": 1248,
+  "scored_tracts": 1236,
+  "missing_score_tracts": 12,
+  "png_dpi": 300,
+  "pdf_type": "vector with embedded TrueType fonts",
+  "scoring_method": "50% low-income renter count percentile + 50% ACS 30%+ burden-rate percentile",
+  "inputs": [
+    {
+      "path": "outputs/housing_need/housing_need.csv",
+      "sha256": "cd9db00466db0305f052e83f369d7dee6c87bd5e62a5d12c9a881fedb6f3f152"
+    },
+    {
+      "path": "outputs/housing_need/housing_need.geojson",
+      "sha256": "0b127961c3e278ea1356eb56fd2a23ac8cddb5b44d14ad270dfba9e89c0ff368"
+    }
+  ],
+  "script_sha256": "61df7cff1f7f7d95846f3f907d92adee0d23fa23f5bb0135fe262e4bd7bf8ba4",
+  "figures": [
+    {
+      "file": "housing_need_score_map.png",
+      "bytes": 1381609,
+      "sha256": "b0839311bf0490fe0b8da825cd247bf9a9495935ecb7a6528f65cf5bc9de482a"
+    },
+    {
+      "file": "housing_need_score_map.pdf",
+      "bytes": 1643016,
+      "sha256": "f307f35d7faa1bbdb03e4d9aeb1b66125ef4d37bd2e9fb959317a394ca5cce3f"
+    },
+    {
+      "file": "county_rent_burden.png",
+      "bytes": 459762,
+      "sha256": "49c611796f96e241cb3abf574891de2ffe31db43c20fac8218b5f13d0e982a3b"
+    },
+    {
+      "file": "county_rent_burden.pdf",
+      "bytes": 27773,
+      "sha256": "73a12b5d943395e77ad67c2341fcf0e70e5d22a70d1b292969b949f0074af5a8"
+    },
+    {
+      "file": "regional_housing_indicators.png",
+      "bytes": 262060,
+      "sha256": "5fac78db9ff50b23155e0c45202e64faa124d122f58ce08e3fc99e9a814026f5"
+    },
+    {
+      "file": "regional_housing_indicators.pdf",
+      "bytes": 24577,
+      "sha256": "a522c9457e8369b399aa0afc758857f8e1907bee75198a0a734b918846b04fd5"
+    }
+  ],
+  "notes": [
+    "Underlying indicators and scores are not modified.",
+    "County and region percentages are ratios of summed tract counts.",
+    "No significance tests or confidence intervals are claimed.",
+    "CHAS and ACS periods and populations differ; the headline percentages must not be added."
+  ]
+}

@@ -1,0 +1,3 @@
+# Optional publication-figure dependencies; the data pipeline is unchanged.
+-r requirements.txt
+matplotlib>=3.8,<4

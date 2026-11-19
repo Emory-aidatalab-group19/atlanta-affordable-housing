@@ -1,0 +1,4 @@
+indicator,label,period,numerator,denominator,percent,population
+rent_burden_30,Rent burden 30%+,ACS 2020-2024,357502,649723,55.023756277675254,Renters with computable rent-to-income ratios
+rent_burden_50,Severe rent burden 50%+,ACS 2020-2024,184733,649723,28.432578191013707,Renters with computable rent-to-income ratios
+chas_severe,Severe housing problems,CHAS 2018-2022,173267,397478,43.59159500651609,Low-income renter households (<=80% HAMFI)

@@ -53,6 +53,10 @@ python analysis/run_housing_need.py
 
 The generated map polygons are in [housing_need/outputs/housing_need/](housing_need/outputs/housing_need/). Map field definitions, survey-period notices, and proposed integration rules are documented in [MAP_INTEGRATION.md](housing_need/analysis/MAP_INTEGRATION.md).
 
+## Housing Need poster figures
+
+[Poster-ready maps, charts, and captions](housing_need/outputs/housing_need/poster/) include the ARC tract score map, county rent-burden comparison, and regional headline indicators. PNGs are exported at 300 dpi; PDFs preserve vector geometry and text. Reproduction instructions are in the [Housing Need README](housing_need/README.md#poster-maps-and-charts).
+
 ## Integration still to do
 
 - Align the City of Atlanta grid/parcel coverage with the ARC tract-based Housing Need data. Use documented tract keys or spatial joins as appropriate; do not join by row order.

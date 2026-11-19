@@ -65,3 +65,16 @@ This is an exploratory project score, not an official HUD/QAP score or a count o
 ## Repository scope
 
 This component contains the Housing Need code, required source data, current map outputs, and methods documentation. Presentations, local editor settings, local Python environments, caches, and historical cleanup records are intentionally excluded. The original desktop working folder is separate and unchanged by this upload.
+
+## Poster maps and charts
+
+Print-ready Housing Need figures are in [`outputs/housing_need/poster/`](outputs/housing_need/poster/). Each figure is provided as a 300-dpi PNG and a vector PDF with embedded fonts. The directory README includes copy-ready captions, definitions, and the exact aggregated counts.
+
+To regenerate with the existing Housing Need outputs:
+
+```sh
+python -m pip install -r requirements_poster.txt
+python analysis/build_poster_figures.py
+```
+
+The optional figure script validates input consistency and creates the score map, the county rent-burden chart, and the regional indicator summary. It does not change the original data pipeline, score definition, or source estimates. County and regional percentages use ratios of summed tract counts, not mean tract rates. The `--output-dir` option allows temporary review exports.
