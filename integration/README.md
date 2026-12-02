@@ -80,3 +80,7 @@ python -m unittest discover -s integration/analysis -p 'test_*.py'
 The optional `--repo` and `--output-dir` arguments support temporary verification builds. Paths default to the repository containing the script, not the shell working directory. No network requests, extra datasets or external map tiles are needed to rebuild the static figures. Original CHAS/ACS inputs and Housing Need outputs are not edited.
 
 Tests cover environmental gating despite high housing need, missing data, tied ranks, independence from the number of cells, unqualified cells in qualified tracts, and grid-centre boundary ties. Source and output hashes are recorded in the manifest. The source grid payload hash also establishes that removing the retired HTML view did not change grid values.
+
+## Poster handoff
+
+The inserted English narrative and shared poster link are recorded in [poster_review.txt](poster_review.txt). Supporting insertion images and export scripts are under [poster_assets](poster_assets/). The environmental team section is reserved for its authors.
