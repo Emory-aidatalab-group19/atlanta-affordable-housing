@@ -13,6 +13,10 @@ atlanta-affordable-housing/
 │   ├── data/
 │   ├── outputs/
 │   └── requirements.txt
+├── integration/
+│   ├── README.md
+│   ├── analysis/
+│   └── outputs/
 └── environmental_factors/
     ├── README.md
     ├── index.html
@@ -57,14 +61,17 @@ The generated map polygons are in [housing_need/outputs/housing_need/](housing_n
 
 [Poster-ready maps, charts, and captions](housing_need/outputs/housing_need/poster/) include the ARC tract score map, county rent-burden comparison, and regional headline indicators. PNGs are exported at 300 dpi; PDFs preserve vector geometry and text. Reproduction instructions are in the [Housing Need README](housing_need/README.md#poster-maps-and-charts).
 
-## Integration still to do
+## Integrated priority map
 
-- Align the City of Atlanta grid/parcel coverage with the ARC tract-based Housing Need data. Use documented tract keys or spatial joins as appropriate; do not join by row order.
-- Add Housing Need as a layer to a shared interactive map, retaining source periods and explicit missing-data displays.
-- Agree as a group how Housing Need and environmental suitability should influence any later weight slider. Higher environmental risk and higher environmental suitability have opposite meanings.
-- Treat vacant/underused parcels as screening leads. They are not verified abandoned buildings or confirmed redevelopment opportunities.
+The [integration component](integration/README.md) now produces a static map that overlays Housing Need with the existing environmental/parcel screening. It preserves the teammate's 421 screened sites and ranks them by their largest-overlap tract's Housing Need score. All 421 have valid scores, across 94 assigned tracts. No new cross-factor weights are introduced.
 
-Directory organization is complete; data/model integration and a combined website are separate next steps. The current tools are exploratory screening tools, not official HUD/QAP scores, site approvals, or determinations of development feasibility.
+- [Poster map (PNG)](integration/outputs/integrated_priority_map.png)
+- [Poster map (PDF)](integration/outputs/integrated_priority_map.pdf)
+- [Ranked screened sites](integration/outputs/ranked_screened_sites.csv)
+- [Priority tract areas](integration/outputs/priority_areas.csv)
+- [Method, validation and limitations](integration/README.md)
+
+The common map uses the City of Atlanta environmental grid footprint; Housing Need retains its ARC reference distribution. Source tract keys are audited against parcel/tract overlap. Source component data and the teammate's existing HTML viewer remain unchanged. This is exploratory prioritization within an existing shortlist, not verified site availability, an official LIHTC score, or development approval. No combined interactive website is implemented.
 
 ## Collaboration
 

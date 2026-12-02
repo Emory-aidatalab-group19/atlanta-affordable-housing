@@ -1,0 +1,26 @@
+{
+  "version": "screen-first-housing-need-v1",
+  "sources": {
+    "environmental_factors/index.html": "b52a83f445121f7d6ca62ce4a3282c252274a002be5f48c77825c29a71661f24",
+    "environmental_factors/parcel_shortlist.csv": "1c5f81fcee595442d787caed47faaf5ee4a0fbfd28593149a50024701ab5c756",
+    "environmental_factors/parcel_review_list.csv": "6ba6f9c47c40038d09281e30d977cfa75161792033375178b0fcc1b7aae00061",
+    "environmental_factors/parcel_public_land.csv": "799113a1411ac8aad8bb5a0e7d47b8b2dfd6b75472f4fdfe29e8553d67455ff4",
+    "housing_need/outputs/housing_need/housing_need.geojson": "0b127961c3e278ea1356eb56fd2a23ac8cddb5b44d14ad270dfba9e89c0ff368"
+  },
+  "script_sha256": "19665fb8d952f567322d7e2079249fead2523b41055ac9e55a4dc289ceada99e",
+  "python": "3.12.7",
+  "geopandas": "1.1.4",
+  "pandas": "2.2.2",
+  "outputs": {
+    "integrated_grid.csv": "778e4aaa7f7760acfc2eb1d1f4a48a053a8b4dac4277599caa552884103c6f88",
+    "integrated_parcels.csv": "2eef826d8a92d1ad0e0fcbf98986782c6ebf56f044058a9a241f228bacba1716",
+    "integrated_parcels.geojson": "f123a434f72cf9fafdc959409127d8a0490c30003336f345fdba652affefc3e6",
+    "integrated_priority_map.pdf": "5cc7076fca0e73b91a0997d4590f13be9d58b6d7f3984af7f57f0c4e0425c81e",
+    "integrated_priority_map.png": "68149fce6aaeb2231f86f2d6a1ec5bef4ec4482be2c318df74987e67c925938a",
+    "integrated_priority_map.svg": "24fc2999f5a0b2bfca58773143780602b1d2a4deca7ad7a4821e9e9c358f9d8a",
+    "priority_areas.csv": "04b29e7f83375ced70785d85f5b7f964587382bcb53cb487038333d206b8aa53",
+    "ranked_screened_sites.csv": "0723b3f43f887bc038d547c52f4071a537b1ab53875f3884a82661803b0f5f44",
+    "ranked_screened_sites.geojson": "a61b54e2acca52cd638825ce746f03d856f2be1adc722959f24b0ce83a888df1",
+    "validation_report.json": "9cd0e228a2e1adbbf643dd9da6fb76bf4bdecee60353f611941ace9b933770d5"
+  }
+}
