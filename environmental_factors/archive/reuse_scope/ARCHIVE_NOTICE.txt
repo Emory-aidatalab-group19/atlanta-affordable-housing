@@ -1,0 +1,1 @@
+Original teammate artifact from the retired scope, preserved for audit. Its grid data are preserved exactly in the current environmental viewer; its second view, candidate lists and earlier methodology are not current inputs or results.

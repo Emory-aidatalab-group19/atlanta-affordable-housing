@@ -22,19 +22,13 @@ Gray is reserved for missing data. JSON `null` is missing, while numeric zero re
 
 Do not infer data availability from truthiness: zero evaluates as false in many languages but is valid. Use an explicit null check. The 81 undefined CHAS severe rates do not imply 81 missing composite scores; the chosen composite uses the count plus ACS burden, so it has 12 missing scores.
 
-## Environmental Factor handoff
+## Current static integration
 
-The team will supply and approve environmental indicators separately. It must use the same tract keys, region, and geometry. A future environmental score must have an explicitly documented direction. To express 'high need and lower environmental harm', define higher environmental suitability as better before combining it with Housing Need.
+The current final map is implemented in `../../integration/`. It uses all City of Atlanta environmental grid cells, spatially validates their tract keys, applies the existing SiteLine and environmental screens, and ranks distinct eligible tracts by the unchanged ARC Housing Need score. See the integration README for current counts and missing-data treatment.
 
-The proposed later weighting contract is:
+The source city SiteLine cutoff is 29. Source environmental exclusions and all four environmental flags remain screening gates. At least one eligible grid centre is required for a tract to enter the ranking. A cell that fails screening does not become eligible merely because its tract has a high Housing Need score.
 
-```
-combined_priority = w * housing_need_score + (1 - w) * environmental_suitability_score
-```
-
-Both scores would need a compatible 0-100 scale. At `w=1`, use only Housing Need; at `w=0`, use only environmental suitability. For an interior weight, require both values; do not silently fill or reweight missing data. Environmental metrics, scaling, and this final cross-factor formula still require the team's agreement. No environmental scores or placeholder zero values are added in this project.
-
-Layer opacity and score weighting are different controls. Two translucent layers can visually overlap without calculating a priority score. A weight slider changes the composite values and the map colors. The future website can expose either or both once its design is agreed.
+No cross-factor weighted score, slider or new interactive map is implemented. The final map and separate ranking chart are static exports. Point symbols represent grid cells, not households or confirmed buildable sites. Housing Need retains its original ARC percentile reference distribution and its two source periods.
 
 ## Existing SiteLine scoring system
 

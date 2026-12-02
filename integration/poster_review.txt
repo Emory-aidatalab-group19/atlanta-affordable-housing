@@ -1,0 +1,34 @@
+POSTER COPY — CURRENT GRID-ONLY ANALYSIS
+Scope: Housing Need + Environmental Conditions + SiteLine; no site-reuse analysis.
+
+TITLE
+Beyond the Score: Exploring Affordable Housing Opportunities in Atlanta
+
+INTRODUCTION
+Our project builds on SiteLine, an existing system for assessing the potential viability of Low-Income Housing Tax Credit development. Its location scores provide a useful starting point, but affordable housing planning also requires attention to the households who may benefit and the environmental conditions surrounding potential development. We examine these considerations together to add context to the original scores across Atlanta.
+
+RESEARCH GOAL
+We aim to identify areas that may warrant priority consideration for affordable housing by comparing Housing Need among locations that meet the project's SiteLine and environmental screening rules.
+
+METHODS
+We combined CHAS 2018-2022 and ACS 2020-2024 estimates for 1,248 ARC census tracts. Housing Need gives equal weight to the regional percentile ranks of low-income renter household count and the share of renters spending at least 30% of income on rent. This balances the number of potentially affected households with the prevalence of rental pressure.
+
+We then matched Atlanta's environmental grid centres to census tracts. Existing SiteLine and environmental rules determined which cells qualified; tracts containing qualifying cells were ranked by Housing Need. Housing Need could not offset a failed screen, and additional cells did not increase a tract's rank.
+
+HOUSING NEED
+Across the ARC region, 55.0% of renters with computable rent-to-income ratios spend at least 30% of income on rent. The county comparison provides regional context, while the tract map shows local variation that county totals can conceal. The score represents relative need within the ARC region rather than a direct measure of development feasibility.
+
+ENVIRONMENTAL CONDITIONS
+Reserved for the environmental team. Preserve its existing content and figures.
+
+CONCLUSION
+The combined analysis identified 166 tracts with qualifying grid cells and available Housing Need scores. Tracts 120, 78.08 and 80 ranked highest because they combined qualifying locations with the greatest relative Housing Need among eligible tracts. These areas may warrant closer investigation; the ranking does not establish that land is available or ready for construction.
+
+DISCUSSION / LIMITATIONS
+Screening and need answer different questions: a location can have substantial housing pressure yet fail a screen. The results therefore support comparison of areas rather than approval of individual sites. CHAS and ACS cover different periods, and tract-level need is not a household estimate for each grid cell. Missing scores remain unranked; small ranking differences are not evidence of statistically significant differences.
+
+SOURCES
+Housing Need uses HUD CHAS 2018-2022 (Tables 2/8) and Census ACS 2020-2024 (B25070). Environmental and SiteLine inputs come from the team's November 2026 artifact, documented in the repository. Zoning, ownership and land availability were not evaluated.
+
+FIGURE KEY
+Blue shows tract Housing Need. Orange dots mark grid cells passing SiteLine and environmental screening with an available Housing Need score. Red marks source environmental exclusion cells; gray denotes unavailable Housing Need. Circled 1-3 identify the top-ranked eligible tracts.

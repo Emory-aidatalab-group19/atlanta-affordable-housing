@@ -1,47 +1,33 @@
-# Atlanta sustainable housing screening
+# Atlanta environmental and SiteLine grid
 
-An interactive map that screens the City of Atlanta for places where affordable (LIHTC) housing looks viable and environmentally sensible.
-It scores a 0.05-mile grid for LIHTC viability alongside flood, hazardous-site, tree-canopy and heat risk, and finds vacant or underused parcels
-of 0.25 acre or more with owner, zoning and parcel-level environmental data.
+This active component covers **environmental conditions and the existing SiteLine LIHTC score** across 54,528 source 0.05-mile grid cells in the City of Atlanta. It provides the environmental input to the [combined Housing Need map](../integration/README.md).
 
-**Map file:** [`index.html`](index.html).
+## View the existing grid
 
-To view it locally, run the following command from the repository root:
+From the repository root:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8000/environmental_factors/ in a browser. Basemap tiles require an internet connection.
+Open http://127.0.0.1:8000/environmental_factors/. External basemap tiles require internet access. The current HTML contains only the grid viewer and its original grid JSON; the previous second view and its data are archived separately. The grid values, categories, thresholds and scoring weights are unchanged.
 
-If GitHub Pages is configured to serve the repository root, the component URL would be https://emory-aidatalab-group19.github.io/atlanta-affordable-housing/environmental_factors/. This directory reorganization does not enable or change Pages hosting.
-Click **Methodology, sources and limitations** in the map's side panel for how everything is calculated.
+## Environmental factors
 
-## This is a screening tool, not a site approval
-It does not check title, deed restrictions, utilities, soils, site conditions, market demand or entitlements. Parcels in the DeKalb County part of the
-city have no public building data, so their status comes from OpenStreetMap and is a lead to verify. Zoning has been checked against the ordinance
-for some districts only. Confirm everything with the Office of Zoning and Development, the county assessor, and a site visit.
+The source map evaluates flood hazard, proximity to hazardous sites, summer land-surface heat, and tree canopy/tree-preservation considerations. Its environmental risk score uses source weights of 35, 30, 20 and 15 respectively. The source map's flags and exclusions are research choices, not official development or funding standards. SiteLine is not an official LIHTC award prediction.
 
-## Files
-- `index.html (the map)`
-- `parcel_shortlist.csv`
-- `parcel_review_list.csv`
-- `parcel_public_land.csv`
+The active HTML viewer is the original environmental component. The current **combined static map** and separate ranking chart are in `integration/outputs/`. The final integration uses the fixed screen documented there; changing a viewer filter does not silently change the published static results.
 
-## Data sources and credits
-SiteLine LIHTC score; FEMA National Flood Hazard Layer; Georgia EPD Hazardous Site Inventory; tree canopy 2023 (Georgia Tech Center for GIS with the
-City of Atlanta); Landsat 8 and 9 surface temperature; City of Atlanta tax parcels and lots-with-zoning layers; DeKalb County GIS; building outlines
-(c) OpenStreetMap contributors (ODbL); basemaps from Esri and OpenStreetMap. Full list and notes are on the map's methodology page.
+## Sources and credits
 
-## Status
-Built November 12, 2026. Contact samuel.ding@emory.edu for questions and corrections.
+SiteLine LIHTC score; FEMA National Flood Hazard Layer (Fulton and DeKalb); Georgia EPD Hazardous Site Inventory (2026); 2023 tree canopy (Georgia Tech Center for GIS with the City of Atlanta); Landsat 8/9 Collection 2 Level-2 surface temperature, June-August median 2022-2026 (USGS/NASA, processed in Google Earth Engine); Esri and OpenStreetMap basemaps. Preserve these credits when sharing maps. The HTML's methodology panel retains grid thresholds and source notes.
 
-<!-- Edit this file freely: make_site.py never overwrites an existing README.md -->
+## Limits
 
-## Component organization and integration status
+Grid coverage is a screening study footprint, not a confirmed site boundary. FEMA and hazardous-site inventories are incomplete. Canopy data are from 2023, and satellite heat is surface temperature rather than air temperature. The analysis does not establish land availability, zoning compliance, or development feasibility. Grid environmental values do not describe every condition at a particular location.
 
-This directory preserves the teammate-uploaded HTML map and three parcel CSV exports. The HTML includes its map datasets inline; the CSV files remain companion tables. The HTML and CSV contents were not changed during directory organization.
+## Historical source material
 
-The current upload contains display/export artifacts, not the Python generation scripts mentioned inside the map (such as `make_site.py`, `build_parcels.py`, or `build_map.py`). Those scripts and their raw inputs would need to be supplied separately to reproduce the environmental/parcel preparation.
+`archive/reuse_scope/` contains the teammate's original HTML, candidate tables, original README and earlier methodology document. Those artifacts preserve the former project scope for audit; they are not current inputs or results. The underlying environmental grid is preserved exactly in the active viewer. The original environment-generation scripts were not included in the supplied ZIP.
 
-The map's SiteLine LIHTC viability score is distinct from the research Housing Need score in [`../housing_need/`](../housing_need/). The components are not yet combined. This map covers the City of Atlanta at grid/parcel level; Housing Need covers the ARC 11-county region at census-tract level. Spatial coverage and units must be reconciled before integration. Vacant/underused parcel screening does not by itself verify that a building is abandoned or reusable.
+Source map built November 12, 2026. Original environmental component contact: samuel.ding@emory.edu.

@@ -1,78 +1,63 @@
 # Atlanta Affordable Housing — Group 19
 
-Emory AI Data Lab project exploring where affordable housing is most needed in Atlanta metro, how environmental conditions affect potential locations, and whether vacant or underused sites could offer reuse opportunities.
+Emory AI Data Lab project examining Housing Need and environmental conditions alongside an existing SiteLine LIHTC scoring system to identify areas in Atlanta that may warrant priority review for affordable housing.
 
-## Repository structure
+## Current scope
 
-```text
-atlanta-affordable-housing/
-├── README.md
-├── housing_need/
-│   ├── README.md
-│   ├── analysis/
-│   ├── data/
-│   ├── outputs/
-│   └── requirements.txt
-├── integration/
-│   ├── README.md
-│   ├── analysis/
-│   └── outputs/
-└── environmental_factors/
-    ├── README.md
-    ├── index.html
-    ├── parcel_shortlist.csv
-    ├── parcel_review_list.csv
-    └── parcel_public_land.csv
+The final analysis uses **all City of Atlanta source environmental grid cells**. Existing SiteLine and environmental screens determine eligible cells; the original ARC-referenced Housing Need score ranks the tracts containing them. No new cross-factor weights are added.
+
+| Component | Purpose |
+|---|---|
+| [Housing Need](housing_need/README.md) | CHAS 2018-2022 and ACS 2020-2024 indicators and an exploratory score; 1,248 ARC census tracts |
+| [Environmental conditions](environmental_factors/README.md) | Source SiteLine score and flood, hazardous-site, canopy and surface-heat screening on 54,528 Atlanta grid cells |
+| [Final integration](integration/README.md) | Grid-to-tract spatial matching, current priority ranking, map and separate comparison chart |
+
+The SiteLine score and Housing Need score measure different things. Neither is an official funding award prediction or site approval. The source environmental grid viewer remains available, while the final combined product is a static map rather than a new interactive website.
+
+## Current results and figures
+
+- **[Map only: PNG](integration/outputs/integrated_priority_map.png)** / [PDF](integration/outputs/integrated_priority_map.pdf)
+- **[Separate ranking chart: PNG](integration/outputs/priority_ranking_chart.png)** / [PDF](integration/outputs/priority_ranking_chart.pdf)
+- [Ranked tract table](integration/outputs/priority_areas.csv)
+- [Current methods, counts, legend and limitations](integration/README.md)
+- [Validation report](integration/outputs/validation_report.json)
+
+Of 54,528 source grid cells, 18,034 pass the SiteLine/environmental screens. Of those, 17,914 have valid Housing Need scores, spanning 166 ranked tracts. Missing values remain unranked. Current top tracts are Census Tract 120, Census Tract 78.08 and Census Tract 80, all in Fulton County.
+
+Coverage is the City of Atlanta source grid footprint, not the full ARC region or an independently verified city boundary. Housing Need retains its original ARC reference distribution. A passing grid cell is not a confirmed available or buildable site.
+
+## Run
+
+With Python 3.10+:
+
+```sh
+python -m pip install -r integration/requirements.txt
+python integration/analysis/build_integrated_map.py
+python -m unittest discover -s integration/analysis -p 'test_*.py'
 ```
 
-Each component retains its own methods, files, and instructions. This top-level README is the shared project overview.
+The static figures rebuild offline from repository inputs. All code comments and artifact text are in English.
 
-## Components
+To rebuild Housing Need separately, follow `housing_need/README.md` and run `python housing_need/analysis/run_housing_need.py` from the repository root. Its original data and score formula are unchanged by the current scope update.
 
-| Component | Scope and contents | Entry point |
-|---|---|---|
-| Housing Need | CHAS 2018–2022 and ACS 2020–2024 processing; low-income renter household counts, rent burden, auxiliary severe housing indicators, and an exploratory score. Census-tract coverage across the ARC 11-county region. | [Housing Need README](housing_need/README.md) |
-| Environmental factors and parcel screening | Teammate-provided HTML map of SiteLine LIHTC viability, flood/hazard/canopy/heat risk, and vacant/underused parcel screening within the City of Atlanta, with companion CSV exports. | [Environmental component README](environmental_factors/README.md) |
-
-The Housing Need score and the map's SiteLine LIHTC score are different measures. They must not be substituted for one another. The uploaded environmental component currently contains the map and CSV exports; its source-generation scripts are not included.
-
-## View the existing environmental and parcel map
-
-From the repository root:
+To view the existing environmental grid:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/environmental_factors/ in a browser. The map uses external basemap tiles, so internet access is needed for those tiles. Clicking the HTML file on GitHub displays its source rather than hosting the map. No GitHub Pages deployment is configured by this reorganization.
+Open http://127.0.0.1:8000/environmental_factors/. External basemap tiles require internet access; the static final map does not use those tiles.
 
-## Rebuild Housing Need
+## Project files
 
-Follow [housing_need/README.md](housing_need/README.md) to create a Python environment and install dependencies. With that environment active, run:
-
-```sh
-cd housing_need
-python analysis/run_housing_need.py
+```text
+housing_need/            # Source data, Housing Need pipeline and outputs
+environmental_factors/   # Current environmental grid viewer and documentation
+integration/             # Current grid integration, tests and final figures
 ```
 
-The generated map polygons are in [housing_need/outputs/housing_need/](housing_need/outputs/housing_need/). Map field definitions, survey-period notices, and proposed integration rules are documented in [MAP_INTEGRATION.md](housing_need/analysis/MAP_INTEGRATION.md).
-
-## Housing Need poster figures
-
-[Poster-ready maps, charts, and captions](housing_need/outputs/housing_need/poster/) include the ARC tract score map, county rent-burden comparison, and regional headline indicators. PNGs are exported at 300 dpi; PDFs preserve vector geometry and text. Reproduction instructions are in the [Housing Need README](housing_need/README.md#poster-maps-and-charts).
-
-## Integrated priority map
-
-The [integration component](integration/README.md) now produces a static map that overlays Housing Need with the existing environmental/parcel screening. It preserves the teammate's 421 screened sites and ranks them by their largest-overlap tract's Housing Need score. All 421 have valid scores, across 94 assigned tracts. No new cross-factor weights are introduced.
-
-- [Poster map (PNG)](integration/outputs/integrated_priority_map.png)
-- [Poster map (PDF)](integration/outputs/integrated_priority_map.pdf)
-- [Ranked screened sites](integration/outputs/ranked_screened_sites.csv)
-- [Priority tract areas](integration/outputs/priority_areas.csv)
-- [Method, validation and limitations](integration/README.md)
-
-The common map uses the City of Atlanta environmental grid footprint; Housing Need retains its ARC reference distribution. Source tract keys are audited against parcel/tract overlap. Source component data and the teammate's existing HTML viewer remain unchanged. This is exploratory prioritization within an existing shortlist, not verified site availability, an official LIHTC score, or development approval. No combined interactive website is implemented.
+Historical material from the retired project scope is clearly separated under `environmental_factors/archive/reuse_scope/` and `integration/archive/reuse_v1/`. It is not part of the current analysis. Original source artifacts are retained for audit rather than being silently overwritten or presented as current results.
 
 ## Collaboration
 
-Keep each component's documentation and code in its own directory. Pull the latest changes before working, use a branch for component updates, and open a pull request for review. Do not commit virtual environments, caches, private credentials, or local editor settings. Preserve source credits and limitations when adding map layers or datasets.
+Pull before working, use a branch for component updates, and open a pull request for review. Do not commit environments, caches, credentials or local editor settings. Preserve source credits, survey periods and research limitations when sharing figures.

@@ -1,0 +1,1 @@
+Historical prior-scope snapshot. Retired on 2026-12-02. These results use a site-reuse candidate list and must not be presented as current results. Current code and outputs are in integration/analysis and integration/outputs.

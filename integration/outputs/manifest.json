@@ -1,26 +1,25 @@
 {
-  "version": "screen-first-housing-need-v1",
+  "version": "city-grid-no-reuse-v2",
   "sources": {
-    "environmental_factors/index.html": "b52a83f445121f7d6ca62ce4a3282c252274a002be5f48c77825c29a71661f24",
-    "environmental_factors/parcel_shortlist.csv": "1c5f81fcee595442d787caed47faaf5ee4a0fbfd28593149a50024701ab5c756",
-    "environmental_factors/parcel_review_list.csv": "6ba6f9c47c40038d09281e30d977cfa75161792033375178b0fcc1b7aae00061",
-    "environmental_factors/parcel_public_land.csv": "799113a1411ac8aad8bb5a0e7d47b8b2dfd6b75472f4fdfe29e8553d67455ff4",
-    "housing_need/outputs/housing_need/housing_need.geojson": "0b127961c3e278ea1356eb56fd2a23ac8cddb5b44d14ad270dfba9e89c0ff368"
+    "housing_need/outputs/housing_need/housing_need.geojson": "0b127961c3e278ea1356eb56fd2a23ac8cddb5b44d14ad270dfba9e89c0ff368",
+    "environmental_factors/index.html": "7b5e8d9746a22c63a16c1a5a212bcbcfe0130ceeb36b56a80f25b310da9198a7"
   },
-  "script_sha256": "19665fb8d952f567322d7e2079249fead2523b41055ac9e55a4dc289ceada99e",
+  "grid_payload_sha256": "b2ac03e6e242734f4cb76f04c96c48e8cad5d41dca8c91f9ddfc0888898437bd",
+  "script_sha256": "9ba16312e55b82f50aa47145540b2c944ae5f2598f9cf2f02ef5329787c8057f",
   "python": "3.12.7",
   "geopandas": "1.1.4",
-  "pandas": "2.2.2",
   "outputs": {
-    "integrated_grid.csv": "778e4aaa7f7760acfc2eb1d1f4a48a053a8b4dac4277599caa552884103c6f88",
-    "integrated_parcels.csv": "2eef826d8a92d1ad0e0fcbf98986782c6ebf56f044058a9a241f228bacba1716",
-    "integrated_parcels.geojson": "f123a434f72cf9fafdc959409127d8a0490c30003336f345fdba652affefc3e6",
-    "integrated_priority_map.pdf": "5cc7076fca0e73b91a0997d4590f13be9d58b6d7f3984af7f57f0c4e0425c81e",
-    "integrated_priority_map.png": "68149fce6aaeb2231f86f2d6a1ec5bef4ec4482be2c318df74987e67c925938a",
-    "integrated_priority_map.svg": "24fc2999f5a0b2bfca58773143780602b1d2a4deca7ad7a4821e9e9c358f9d8a",
-    "priority_areas.csv": "04b29e7f83375ced70785d85f5b7f964587382bcb53cb487038333d206b8aa53",
-    "ranked_screened_sites.csv": "0723b3f43f887bc038d547c52f4071a537b1ab53875f3884a82661803b0f5f44",
-    "ranked_screened_sites.geojson": "a61b54e2acca52cd638825ce746f03d856f2be1adc722959f24b0ce83a888df1",
-    "validation_report.json": "9cd0e228a2e1adbbf643dd9da6fb76bf4bdecee60353f611941ace9b933770d5"
+    "integrated_grid.csv": "75130de4914d58c3851dde21319687f1c167df6cf8865feca58e87a336f79bbd",
+    "integrated_priority_map.pdf": "19120eb35856a881ff9a11242804dc48620a86f9c050ad487b5aac5812ab7eca",
+    "integrated_priority_map.png": "5c1cdd5a977787d4088f4c81cf7e5b543f92d2b627ca23745630c902343a41a7",
+    "integrated_priority_map.svg": "6d783a5c03182a688c31d4889d41ab8ffb20693e6a0ff541a7eeb478cf0604f0",
+    "priority_areas.csv": "4824e2eb792015f71ece24505bc1a0fd9db567ed04f37b4867d2d747e7af41ad",
+    "priority_areas.geojson": "2ae6d56acc3910184242d6cfe7b30f259b5e7566a474f7e28435cf7518840c7d",
+    "priority_ranking_chart.pdf": "ec9f04e695c7e07a15d6a3244c8d6373959909f0be927eec0993d83573242fd3",
+    "priority_ranking_chart.png": "bac1f92f1f9d5f3569b8dee82ccda4203b3610cd038792dd3dd5123aeb2d779f",
+    "priority_ranking_chart.svg": "db3eabe5064c956cedad5a14dd32076e81266c1a296de257f3f747931239c3b2",
+    "screened_grid.csv": "fceaacf99981aff4842f0e95b3b7568493b9cc8412e612ab949355defe397ae1",
+    "screened_grid.geojson": "b0ee658d3c52d826aa9dfd1571a826ff634b68e19ab8364d9261033852aa92cd",
+    "validation_report.json": "33000d5a21eae51830465b8b7a530d3c9934c3681ff1496b4c173d48031bbb35"
   }
 }

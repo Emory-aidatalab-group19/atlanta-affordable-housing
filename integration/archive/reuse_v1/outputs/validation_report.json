@@ -1,0 +1,65 @@
+{
+  "integration_version": "screen-first-housing-need-v1",
+  "priority_rule": "Preserve original parcel shortlist; rank by largest-overlap tract Housing Need score, descending; ties share rank.",
+  "priority_rule_approved": true,
+  "map_scope": "City of Atlanta source environmental grid footprint, not all ARC",
+  "arc_tracts": 1248,
+  "environmental_grid_cells": 54528,
+  "source_candidate_parcels": 7401,
+  "source_screened_sites": 421,
+  "ranked_sites": 421,
+  "ranked_tract_areas": 94,
+  "source_shortlist_missing_housing": 0,
+  "unmatched_spatial_tracts": 0,
+  "undefined_housing_scores_all_candidates": 3,
+  "changed_source_tract_assignments": 153,
+  "changed_shortlist_tract_assignments": 5,
+  "largest_overlap_below_half": 4,
+  "shortlist_largest_overlap_below_half": 0,
+  "shortlist_retained_exactly": true,
+  "no_priority_environmental_exclusions": true,
+  "no_priority_mitigation_flags": true,
+  "ties": "Competition ranks; equal tract scores do not get an arbitrary owner or parcel preference.",
+  "top_areas": [
+    {
+      "housing_tract_geoid": "13121007808",
+      "housing_need_score": 92.3291202529796,
+      "screened_parcels": 3,
+      "source_acres": 2.013,
+      "neighborhood_examples": "Adamsville",
+      "area_priority_rank": 1
+    },
+    {
+      "housing_tract_geoid": "13121008000",
+      "housing_need_score": 90.57675262735829,
+      "screened_parcels": 1,
+      "source_acres": 1.207,
+      "neighborhood_examples": "Cascade Heights",
+      "area_priority_rank": 2
+    },
+    {
+      "housing_tract_geoid": "13121007705",
+      "housing_need_score": 89.84195267021417,
+      "screened_parcels": 4,
+      "source_acres": 3.7640000000000002,
+      "neighborhood_examples": "Greenbriar",
+      "area_priority_rank": 3
+    },
+    {
+      "housing_tract_geoid": "13121008601",
+      "housing_need_score": 88.46582405059593,
+      "screened_parcels": 46,
+      "source_acres": 49.92,
+      "neighborhood_examples": "Almond Park; Carey Park; Center Hill",
+      "area_priority_rank": 4
+    },
+    {
+      "housing_tract_geoid": "13121007500",
+      "housing_need_score": 86.08360469986266,
+      "screened_parcels": 3,
+      "source_acres": 2.902,
+      "neighborhood_examples": "Sylvan Hills",
+      "area_priority_rank": 5
+    }
+  ]
+}
