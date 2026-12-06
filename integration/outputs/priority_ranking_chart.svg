@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T15:48:13.314054</dc:date>
+    <dc:date>2026-12-05T23:07:02.543742</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 498.432178 105.025091
 L 498.432178 123.348433
 L 190.08 123.348433
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #00356b"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #00356b"/>
    </g>
    <g id="patch_4">
     <path d="M 190.08 132.78773
@@ -51,7 +51,7 @@ L 482.578653 132.78773
 L 482.578653 151.111072
 L 190.08 151.111072
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #00356b"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #00356b"/>
    </g>
    <g id="patch_5">
     <path d="M 190.08 160.55037
@@ -59,7 +59,7 @@ L 477.027152 160.55037
 L 477.027152 178.873712
 L 190.08 178.873712
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #00356b"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #00356b"/>
    </g>
    <g id="patch_6">
     <path d="M 190.08 188.313009
@@ -67,7 +67,7 @@ L 475.927693 188.313009
 L 475.927693 206.636351
 L 190.08 206.636351
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #a9b7c8"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #a9b7c8"/>
    </g>
    <g id="patch_7">
     <path d="M 190.08 216.075649
@@ -75,7 +75,7 @@ L 474.699306 216.075649
 L 474.699306 234.398991
 L 190.08 234.398991
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #a9b7c8"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #a9b7c8"/>
    </g>
    <g id="patch_8">
     <path d="M 190.08 243.838288
@@ -83,7 +83,7 @@ L 472.960557 243.838288
 L 472.960557 262.16163
 L 190.08 262.16163
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #a9b7c8"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #a9b7c8"/>
    </g>
    <g id="patch_9">
     <path d="M 190.08 271.600928
@@ -91,7 +91,7 @@ L 471.126102 271.600928
 L 471.126102 289.92427
 L 190.08 289.92427
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #a9b7c8"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #a9b7c8"/>
    </g>
    <g id="patch_10">
     <path d="M 190.08 299.363567
@@ -99,7 +99,7 @@ L 470.339731 299.363567
 L 470.339731 317.686909
 L 190.08 317.686909
 z
-" clip-path="url(#pc82dcb1c80)" style="fill: #a9b7c8"/>
+" clip-path="url(#pae80f8aae9)" style="fill: #a9b7c8"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -1132,7 +1132,7 @@ z
    </g>
   </g>
   <g id="text_21">
-   <!-- Top eight of 166 eligible tracts | ARC-referenced scores -->
+   <!-- Top eight of 165 eligible tracts | ARC-referenced scores -->
    <g style="fill: #172b41" transform="translate(23.04 55.8144) scale(0.18 -0.18)">
     <defs>
      <path id="DejaVuSans-6f" d="M 1959 3097
@@ -1498,7 +1498,7 @@ z
     <use xlink:href="#DejaVuSans-20" x="584.074219"/>
     <use xlink:href="#DejaVuSans-31" x="615.861328"/>
     <use xlink:href="#DejaVuSans-36" x="679.484375"/>
-    <use xlink:href="#DejaVuSans-36" x="743.107422"/>
+    <use xlink:href="#DejaVuSans-35" x="743.107422"/>
     <use xlink:href="#DejaVuSans-20" x="806.730469"/>
     <use xlink:href="#DejaVuSans-65" x="838.517578"/>
     <use xlink:href="#DejaVuSans-6c" x="900.041016"/>
@@ -1831,7 +1831,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc82dcb1c80">
+  <clipPath id="pae80f8aae9">
    <rect x="190.08" y="94.392" width="316.8" height="233.928"/>
   </clipPath>
  </defs>

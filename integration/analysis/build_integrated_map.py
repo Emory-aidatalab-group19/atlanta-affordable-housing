@@ -18,7 +18,7 @@ from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 from matplotlib.text import Text
 
-VERSION='city-grid-no-reuse-v2'
+VERSION='city-grid-no-reuse-v3-canopy50'
 CRS=5070
 
 def require(condition,message):
@@ -124,7 +124,7 @@ def map_figure(out,tracts,areas,cells,footprint):
     good=cells[cells.priority_eligible]
     # Uniform fine stippling represents qualifying source grid cells, not parcels or households.
     centres=good.geometry.centroid
-    ax.scatter(centres.x,centres.y,s=1.0,c='#F07800',edgecolors='#6B3200',linewidths=.13,alpha=1.0,rasterized=True,zorder=5)
+    ax.scatter(centres.x,centres.y,s=1.7,c='#FFFF00',edgecolors='#6B3200',linewidths=.06,alpha=1.0,rasterized=True,zorder=5)
     for row in areas.head(3).itertuples():
         group=good[good.housing_tract_geoid.eq(row.housing_tract_geoid)]
         point=group.geometry.union_all().representative_point()
@@ -139,7 +139,7 @@ def map_figure(out,tracts,areas,cells,footprint):
     ax.text(x0+3300,y0-200,'5 km',ha='center',fontsize=18)
     ca=fig.add_axes([.12,.253,.76,.013]);cb=fig.colorbar(plt.cm.ScalarMappable(norm=norm,cmap=cmap),cax=ca,orientation='horizontal',ticks=[0,20,40,60,80,100]);cb.ax.tick_params(labelsize=18,length=2);cb.outline.set_visible(False)
     cb.set_label('Blue: Housing Need score (0-100)',fontsize=18,labelpad=6)
-    fig.legend(handles=[Line2D([],[],color='none',marker='.',markersize=10,markerfacecolor='#F07800',markeredgecolor='#6B3200',label='Orange dots: cells passing both screens'),Patch(color='#C63D39',label='Red: environmental exclusion'),Patch(color='#BDBDBD',label='Gray: Housing Need unavailable')],loc='center',bbox_to_anchor=(.5,.126),ncol=1,frameon=False,fontsize=18)
+    fig.legend(handles=[Line2D([],[],color='none',marker='.',markersize=10,markerfacecolor='#FFFF00',markeredgecolor='#6B3200',label='Yellow dots: cells passing both screens'),Patch(color='#C63D39',label='Red: environmental exclusion'),Patch(color='#BDBDBD',label='Gray: Housing Need unavailable')],loc='center',bbox_to_anchor=(.5,.126),ncol=1,frameon=False,fontsize=18)
     key='Ranks: '+' | '.join(f'{r.area_priority_rank} '+r.tract_name.replace('Census ','') for r in areas.head(3).itertuples())
     fig.text(.5,.056,key,fontsize=18,ha='center')
     fig.text(.04,.018,'CHAS 2018-2022; ACS 2020-2024; environment Nov 2026.',fontsize=18)
@@ -171,7 +171,7 @@ def build(repo,out):
     map_figure(out,t,a,cells,footprint);ranking_figure(out,a)
     report={'version':VERSION,'scope':'All source City of Atlanta environmental grid cells; no site-reuse, ownership, parcel-size or zoning filters.',
             'priority_rule':'Existing SiteLine score >= source city lower-quartile cutoff, no environmental flags or exclusions; then descending ARC Housing Need score across tracts with at least one eligible grid centre.',
-            'min_siteline_score':float(d['lo']),'source_exclusion_risk_threshold':float(d['avoidRisk']),
+            'source_dense_canopy_threshold_pct':float(d['canHigh']),'min_siteline_score':float(d['lo']),'source_exclusion_risk_threshold':float(d['avoidRisk']),
             'total_grid_cells':len(f),'passes_siteline_environment':int(f.passes_screen.sum()),'ranked_grid_cells':int(f.priority_eligible.sum()),'ranked_tracts':len(a),
             'environmental_exclusion_cells':int(f.source_tier.eq(2).sum()),'missing_housing_cells':int(f.housing_need_score.isna().sum()),
             'screened_but_missing_housing_cells':int((f.passes_screen&~f.priority_eligible).sum()),

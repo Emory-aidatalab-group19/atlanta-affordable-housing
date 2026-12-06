@@ -22,7 +22,7 @@ The SiteLine score and Housing Need score measure different things. Neither is a
 - [Current methods, counts, legend and limitations](integration/README.md)
 - [Validation report](integration/outputs/validation_report.json)
 
-Of 54,528 source grid cells, 18,034 pass the SiteLine/environmental screens. Of those, 17,914 have valid Housing Need scores, spanning 166 ranked tracts. Missing values remain unranked. Current top tracts are Census Tract 120, Census Tract 78.08 and Census Tract 80, all in Fulton County.
+Of 54,528 source grid cells, 12,379 pass the SiteLine/environmental screens. Of those, 12,259 have valid Housing Need scores, spanning 165 ranked tracts. Missing values remain unranked. Current top tracts are Census Tract 120, Census Tract 78.08 and Census Tract 80, all in Fulton County.
 
 Coverage is the City of Atlanta source grid footprint, not the full ARC region or an independently verified city boundary. Housing Need retains its original ARC reference distribution. A passing grid cell is not a confirmed available or buildable site.
 
@@ -56,8 +56,14 @@ environmental_factors/   # Current environmental grid viewer and documentation
 integration/             # Current grid integration, tests and final figures
 ```
 
+The environmental component is maintained by its authors and also includes a candidate-parcel view and tables. Those parcel inputs are not used by the final integration; the final project map remains grid-based and excludes the retired reuse filters.
+
 Historical material from the retired project scope is clearly separated under `environmental_factors/archive/reuse_scope/` and `integration/archive/reuse_v1/`. It is not part of the current analysis. Original source artifacts are retained for audit rather than being silently overwritten or presented as current results.
 
 ## Collaboration
 
 Pull before working, use a branch for component updates, and open a pull request for review. Do not commit environments, caches, credentials or local editor settings. Preserve source credits, survey periods and research limitations when sharing figures.
+
+## Latest environmental input update
+
+The integration now uses the environmental grid uploaded in commit `0816652`. Dense-canopy flags now start at 50% coverage rather than 65%. The top three tract ranks are unchanged, but qualifying cells and tract coverage decrease. See [the update comparison](integration/ENVIRONMENTAL_UPDATE.md). No files in `environmental_factors/` were edited for this integration refresh.

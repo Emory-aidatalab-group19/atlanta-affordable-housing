@@ -17,20 +17,20 @@ The map and chart are separate so that the poster does not need to place process
 | Symbol | Meaning |
 |---|---|
 | Blue | Original Housing Need score of the census tract; darker means higher relative need |
-| Orange dots | Environmental grid cells passing both the existing SiteLine and environmental screens, with an available Housing Need score |
+| Yellow dots | Environmental grid cells passing both the existing SiteLine and environmental screens, with an available Housing Need score |
 | Red | Source grid cells assigned an environmental exclusion |
 | Gray | Housing Need cannot be computed; no zero filling |
 | Circled 1-3 | Ranks of the three highest-Housing-Need tracts with at least one eligible grid centre |
 | N and 5 km scale | Orientation and distance, not scoring inputs |
 
-Orange dots represent **0.05-mile source grid cells**, not parcels, homes, vacant lots, available development land, or households. Their display size is uniform. More dots do not increase the Housing Need score. A blue area without orange dots can have housing need while failing a screen; blue shading alone does not indicate eligibility. Red shows hard environmental exclusions; other environmental flags can also prevent an orange dot without being colored red.
+Yellow dots represent **0.05-mile source grid cells**, not parcels, homes, vacant lots, available development land, or households. Their display size is uniform. More dots do not increase the Housing Need score. A blue area without yellow dots can have housing need while failing a screen; blue shading alone does not indicate eligibility. Red shows hard environmental exclusions; other environmental flags can also prevent a yellow dot without being colored red.
 
 The ranked areas are census tracts, not entire named neighborhoods. The map labels use tract names and GEOIDs so they do not inherit labels from the retired candidate-parcel list.
 
 ## Approved rule and unchanged data
 
 1. Begin with **all 54,528 cells** in the source City of Atlanta environmental grid, decoded from the `D` JSON in `environmental_factors/index.html`. No source JavaScript is evaluated.
-2. Retain cells whose source SiteLine score is at least **29**, the source city lower-quartile cutoff; whose source category is Prime/Viable; whose environmental flag bitmask is zero; and whose environmental risk is below the source exclusion cutoff of **60**. These use the existing environmental research rules, not new official standards. The four flags represent flood, hazardous-site proximity, dense canopy and high surface heat.
+2. Retain cells whose source SiteLine score is at least **29**, the source city lower-quartile cutoff; whose source category is Prime/Viable; whose environmental flag bitmask is zero; and whose environmental risk is below the source exclusion cutoff of **60**. These use the existing environmental research rules, not new official standards. The four flags represent flood, hazardous-site proximity, dense canopy and high surface heat. The current source flags dense canopy at 50% or more coverage; the prior input used 65%.
 3. Check each grid centre against the original tract polygons. An exact centre-on-boundary tie prefers the existing source tract key if it is one of the valid spatial matches; otherwise use ascending GEOID, never the higher Housing Need score. The three boundary ties resolve to the existing keys; no source key changes were needed.
 4. Attach the existing ARC-referenced `housing_need_score`. It remains 50% low-income renter-count percentile plus 50% ACS 30%+ rent-burden-rate percentile. Its reference population is the original ARC tract distribution, not the grid-cell distribution or a new Atlanta-only normalization.
 5. Rank distinct tracts with at least one qualifying grid centre and a valid Housing Need score, in descending score order. Ties share competition rank. Assign a tract's rank only to eligible cells, not every cell in that tract.
@@ -42,9 +42,9 @@ No new combined weighted score is introduced. Environmental and SiteLine conditi
 | Stage | Count |
 |---|---:|
 | All source grid cells | 54,528 |
-| Passing SiteLine and environmental screens | 18,034 |
-| Passing screens and having a valid Housing Need score | 17,914 |
-| Distinct ranked tracts | 166 |
+| Passing SiteLine and environmental screens | 12,379 |
+| Passing screens and having a valid Housing Need score | 12,259 |
+| Distinct ranked tracts | 165 |
 | Source environmental exclusion cells | 1,426 |
 | Cells with undefined Housing Need | 339 |
 | Passing screens but missing Housing Need, left unranked | 120 |
@@ -52,9 +52,9 @@ No new combined weighted score is introduced. Environmental and SiteLine conditi
 
 | Rank | Tract GEOID | Tract name | Housing Need | Eligible cells |
 |---|---|---|---:|---:|
-| 1 | 13121012000 | Census Tract 120 | 97.33 | 49 |
-| 2 | 13121007808 | Census Tract 78.08 | 92.33 | 55 |
-| 3 | 13121008000 | Census Tract 80 | 90.58 | 47 |
+| 1 | 13121012000 | Census Tract 120 | 97.33 | 43 |
+| 2 | 13121007808 | Census Tract 78.08 | 92.33 | 36 |
+| 3 | 13121008000 | Census Tract 80 | 90.58 | 20 |
 
 The previous 421-site/94-tract result and its neighborhood ranking do not describe this current scope. In particular, the former third-ranked tract is no longer third after removing the old restriction.
 
@@ -84,3 +84,7 @@ Tests cover environmental gating despite high housing need, missing data, tied r
 ## Poster handoff
 
 The inserted English narrative and shared poster link are recorded in [poster_review.txt](poster_review.txt). Supporting insertion images and export scripts are under [poster_assets](poster_assets/). The environmental team section is reserved for its authors.
+
+## Latest source refresh
+
+Uses environmental upload `0816652` without modifying its files. Candidate-parcel functionality reintroduced in that component is not an input to this grid-only workflow. The [update comparison](ENVIRONMENTAL_UPDATE.md) records what changed and why the point layer differs from the previous poster. Yellow marker styling preserves the approved 8 x 10.5-inch layout.
