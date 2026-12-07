@@ -4,7 +4,7 @@ An interactive map that screens the City of Atlanta for places where affordable 
 It scores a 0.05-mile grid for LIHTC viability alongside flood, hazardous-site, tree-canopy and heat risk, and finds vacant or underused parcels
 of 0.25 acre or more with owner, zoning and parcel-level environmental data.
 
-**Open the map:** https://USERNAME.github.io/REPO/   (replace USERNAME and REPO with yours)
+**Open the map:** [https://emory-aidatalab-group19.github.io/atlanta-affordable-housing/environmental_factors/](url)
 Click **Methodology, sources and limitations** in the map's side panel for how everything is calculated.
 
 ## This is a screening tool, not a site approval
